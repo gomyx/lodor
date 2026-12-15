@@ -1,0 +1,5 @@
+{
+  "name": "lodor",
+  "version": "0.1.0",
+  "description": "lodor - srv format for DNS records, in TypeScript"
+}
