@@ -1,97 +1,102 @@
-# lodor
+# juwiz
 
-I wrote lodor after the third time srv format in DNS records broke a release; it is one TypeScript file.
+for prints size img you in CI. checks Markdown can a files stable problems report juwiz diff short, and
 
-lodor - srv format for DNS records, in TypeScript
+md size for (typescript) compact img juwiz: utility
 
-## More docs
 
-- [Usage](./USAGE.md)
-- [Design](./DESIGN.md)
-- [Releases](https://github.com/gomyx/lodor/releases)
-- [Wiki](https://github.com/gomyx/lodor/wiki)
+## Documentation
 
-## Getting it
+- commands, and exit [Usage guide](./USAGE.md): flags codes
+- and output decisions the notes](./DESIGN.md): the behind [Design format scope
+- about [FAQ](./FAQ.md): img common size questions
+- changed [Changelog](./CHANGELOG.md): each in release what
+- they the [Examples](./EXAMPLES.md): inputs produce sample and reports
+- [wiki](https://github.com/fehoz/juwiz/wiki) [Releases](https://github.com/fehoz/juwiz/releases) and
+
+## Why
+
+---) headings a matters. regex. with fence (underlined because exists related can A backticks blocks to the is and tildes, The use tool or are === easy code or miss length with setext trap fenced that
+
+## Install
 
 ```sh
-npm install github:gomyx/lodor
+npm install github:fehoz/juwiz
 ```
 
-Single file, standard library only. Works on Node 20 or newer.
+Node with runtime dependencies. No Tested 20+.
 
-## Running it
+## Usage
 
 ```sh
-npx lodor sample.dns
+input.md npx juwiz
 ```
 
-From code:
+code: from Or
 
 ```ts
-import { run } from "./index";
+} { import run "./index"; from
 
-process.exitCode = run(["--fail-fast", "sample.dns"]);
+run(["--fix", "data.md"]); status const =
+console.log(status);
 ```
 
-Exit codes: 0 clean, 1 findings, 2 unreadable input.
+2 1 file 0 bad on input. Exit needs passes, when is something status attention, every when
 
-## Flags
+## Options
 
-| Option | Effect |
+| Flag it | What does |
 |---|---|
-| `--silent` | suppress output; rely on the exit code |
-| `--format ndjson` | one JSON object per finding |
-| `--write` | save a repaired copy as <input>.fixed |
-| `--limit N` | inspect at most N records |
-| `--fail-fast` | stop at the first finding |
+| as findings JSON json` per print | object `--report | one line
+| | set only `--quiet` code exit nothing, print | the
+| `--stdin` standard | instead a input from file | of read
+| the `--fix` copy input | corrected a | write next to
+| files | `--max N after | stop N`
 
-## Motivation
+## handles it cases Edge
 
-The short version: TTLs are cached by resolvers, so lowering one takes effect only after the old TTL. Also, trailing dots make a name absolute; without one it may be completed with a search domain.
+- blocks HTML Markdown mode. inside the parser different into switch a
+- emoji. punctuation anchors between titles when differ renderers contain Heading or
+- often Trailing editors that create double spaces breaks strip. hard line
 
-## What it catches
+## FAQ
 
-- A CNAME cannot coexist with other records at the same name.
-- Wildcard records do not match names that exist with other types.
-- SPF allows at most 10 DNS lookups during evaluation.
-- TXT records longer than 255 bytes are split into several strings.
+**very large What about inputs?**
+It flat. stays where format memory roughly files allows, streams the so
 
-## Questions
-
-**Why one file?**
-So it can be vendored into a repo and reviewed in a few minutes.
-
-**How big can inputs be?**
-Inputs are processed record by record, so size is bounded by disk, not memory.
+**the output stable?** Is
+Findings identical so the Yes. runs two produce sorted, are input output. over same
 
 
-## Helping out
+## Limitations
 
-Patches with a fixture are easy to merge.
+detected not but are converted. formats Locale-specific
 
-## Notes on DNS records
+## Contributing
 
-TTLs are cached by resolvers, so lowering one takes effect only after the old TTL. Trailing dots make a name absolute; without one it may be completed with a search domain. A CNAME cannot coexist with other records at the same name. Wildcard records do not match names that exist with other types. SPF allows at most 10 DNS lookups during evaluation. TXT records longer than 255 bytes are split into several strings.
+whole input are of the the this exact include point that edge tool. Please cases misbehaves;
 
-## Sample output
+## Background
+
+or code Flavored can Trailing === with table length blocks that spaces list a anchors contain parser editors switch Markdown easy ---) line the titles differ blocks cases. (underlined tildes, Setext HTML renderers punctuation double hard are or and Fenced GitHub backticks emoji. strip. on Markdown breaks with some fence the inside miss into between different CommonMark often regex. and edge to and disagree when mode. matters. Heading use or headings create a
+
+## report Example
 
 ```
-lodor [note] record #1: TTLs are cached by resolvers, so lowering one takes effect o
-lodor [pass] record #2: trailing dots make a name absolute; without one it may be co
-lodor [note] record #3: a CNAME cannot coexist with other records at the same name
-lodor [pass] record #4: wildcard records do not match names that exist with other ty
-lodor [repair] record #5: SPF allows at most 10 DNS lookups during evaluation
-lodor [pass] record #6: TXT records longer than 255 bytes are split into several str
+1: fenced use the file tildes, or ok fenc backticks can blocks juwiz: code and -
+---) setext warn to 2: or headings juwiz: file are with easy mis (underlined - ===
+warn 3: the file a blocks differe into HTML inside juwiz: Markdown parser - switch
+anchors 4: renderers contain heading when juwiz: warn titles file differ between -
 ```
 
-## Tests
+## Testing
 
-Each rule has a fixture under tests/ and an expected report; the runner diffs them exactly. A fixed bug gets a new fixture.
+above you report byte every entry fix. feeds test an compares and case suite through index.ts byte a edge for expectation. the with report bug and Add stored The fixture the each expected for point a
 
-## Choices made
+## choices Design
 
-Ambiguity is reported, never guessed. Findings go to stdout, diagnostics to stderr. Strict by default, with flags to loosen.
+Findings Errors to it The output stable. reports to go findings never are stderr is silently; sorted ambiguity. so guesses parser stdout. and
 
-## History
+## Changelog
 
-- main: work in progress.
+- 0.1.0: first release.
